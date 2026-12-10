@@ -1,0 +1,211 @@
+{
+  "audio_duration": 129.5,
+  "bpm": 112.35,
+  "transition_pre_roll": 0.45,
+  "slots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 6.989,
+      "cut": "MUST",
+      "energy": 3,
+      "role": "具象悬念引入",
+      "accents": [
+        4.075
+      ]
+    },
+    {
+      "id": "title",
+      "start": 6.989,
+      "end": 9.636,
+      "cut": "SUGGESTED",
+      "energy": 3,
+      "role": "主标题落版",
+      "accents": [
+        7.523
+      ]
+    },
+    {
+      "id": "prelude",
+      "start": 9.636,
+      "end": 17.09,
+      "cut": "MUST",
+      "energy": 1,
+      "role": "抽鼓留白/背景",
+      "accents": [
+        13.108
+      ]
+    },
+    {
+      "id": "drop1_c1",
+      "start": 17.09,
+      "end": 26.657,
+      "cut": "MUST",
+      "energy": 4,
+      "role": "Drop1/核心案例1",
+      "accents": [
+        21.606
+      ]
+    },
+    {
+      "id": "case2",
+      "start": 26.657,
+      "end": 31.44,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "快切推进案例2",
+      "accents": [
+        29.582
+      ]
+    },
+    {
+      "id": "contrast",
+      "start": 31.44,
+      "end": 41.54,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "强对比/反直觉",
+      "accents": [
+        37.558
+      ]
+    },
+    {
+      "id": "conflict",
+      "start": 41.54,
+      "end": 49.505,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "冲突升级",
+      "accents": [
+        45.523
+      ]
+    },
+    {
+      "id": "bridge1",
+      "start": 49.505,
+      "end": 55.89,
+      "cut": "SUGGESTED",
+      "energy": 3,
+      "role": "视角过渡/金句",
+      "accents": [
+        52.965
+      ]
+    },
+    {
+      "id": "expand",
+      "start": 55.89,
+      "end": 66.525,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "结构化推演展开",
+      "accents": [
+        61.997
+      ]
+    },
+    {
+      "id": "macro",
+      "start": 66.525,
+      "end": 74.49,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "切宏观群体视角",
+      "accents": [
+        71.576
+      ]
+    },
+    {
+      "id": "cooldown",
+      "start": 74.49,
+      "end": 83.522,
+      "cut": "MUST",
+      "energy": 2,
+      "role": "降噪/动态过程",
+      "accents": []
+    },
+    {
+      "id": "emerge",
+      "start": 83.522,
+      "end": 88.305,
+      "cut": "SUGGESTED",
+      "energy": 2,
+      "role": "半秒步进/规律浮现",
+      "accents": [
+        84.033,
+        84.567,
+        85.101,
+        85.368,
+        85.902,
+        86.436,
+        86.97
+      ]
+    },
+    {
+      "id": "pre_drop",
+      "start": 88.305,
+      "end": 95.202,
+      "cut": "MUST",
+      "energy": 1,
+      "role": "抽鼓蓄力+93.5炸结论",
+      "accents": [
+        93.6
+      ]
+    },
+    {
+      "id": "quote",
+      "start": 95.202,
+      "end": 99.474,
+      "cut": "SUGGESTED",
+      "energy": 5,
+      "role": "高潮金句定调",
+      "accents": [
+        96.537
+      ]
+    },
+    {
+      "id": "climax",
+      "start": 99.474,
+      "end": 113.267,
+      "cut": "MUST",
+      "energy": 5,
+      "role": "全片视觉奇观",
+      "accents": [
+        109.552
+      ]
+    },
+    {
+      "id": "axioms",
+      "start": 113.267,
+      "end": 118.584,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "三条要点踩拍闭环",
+      "accents": [
+        114.602,
+        115.136,
+        115.937
+      ]
+    },
+    {
+      "id": "callback",
+      "start": 118.584,
+      "end": 124.97,
+      "cut": "MUST",
+      "energy": 3,
+      "role": "首尾呼应",
+      "accents": [
+        122.056
+      ]
+    },
+    {
+      "id": "outro",
+      "start": 124.97,
+      "end": 129.5,
+      "cut": "MUST",
+      "energy": 2,
+      "role": "标题落版",
+      "accents": [
+        126.038
+      ]
+    }
+  ]
+}

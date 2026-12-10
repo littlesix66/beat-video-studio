@@ -1,0 +1,225 @@
+{
+  "audio_duration": 129.5,
+  "fps": 60,
+  "bpm": 112.35,
+  "bar_duration": 2.136,
+  "transition_pre_roll": 0.4,
+  "landmarks": {
+    "prelude_drop": 9.636,
+    "drop1": 17.09,
+    "roll1_land": 34.11,
+    "roll2_land": 63.855,
+    "cooldown": 76.603,
+    "pre_drop": 85.635,
+    "drop2": 93.6,
+    "roll3_land": 110.62,
+    "emerge": 80.852
+  },
+  "slots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 6.455,
+      "cut": "MUST",
+      "energy": 3,
+      "role": "具象悬念引入",
+      "accents": [
+        4.342
+      ]
+    },
+    {
+      "id": "title",
+      "start": 6.455,
+      "end": 8.591,
+      "cut": "SUGGESTED",
+      "energy": 3,
+      "role": "主标题落版(2小节)",
+      "accents": [
+        7.523
+      ]
+    },
+    {
+      "id": "prelude",
+      "start": 8.591,
+      "end": 17.09,
+      "cut": "MUST",
+      "energy": 1,
+      "role": "抽鼓留白/纯吉他铺垫",
+      "accents": [
+        12.841
+      ]
+    },
+    {
+      "id": "drop1_c1",
+      "start": 17.09,
+      "end": 25.612,
+      "cut": "MUST",
+      "energy": 4,
+      "role": "Drop1/核心案例1",
+      "accents": [
+        21.339
+      ]
+    },
+    {
+      "id": "case2",
+      "start": 25.612,
+      "end": 34.11,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "快切推进案例2(4小节)",
+      "accents": [
+        29.838
+      ]
+    },
+    {
+      "id": "contrast",
+      "start": 34.11,
+      "end": 42.609,
+      "cut": "MUST",
+      "energy": 5,
+      "role": "滚奏1砸地/核心反直觉",
+      "accents": [
+        38.359
+      ]
+    },
+    {
+      "id": "conflict",
+      "start": 42.609,
+      "end": 51.107,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "冲突升级",
+      "accents": [
+        46.858
+      ]
+    },
+    {
+      "id": "bridge1",
+      "start": 51.107,
+      "end": 57.469,
+      "cut": "SUGGESTED",
+      "energy": 3,
+      "role": "视角过渡/金句",
+      "accents": [
+        55.623
+      ]
+    },
+    {
+      "id": "expand",
+      "start": 57.469,
+      "end": 68.104,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "结构化推演(64.1滚奏亮答案)",
+      "accents": [
+        63.855
+      ]
+    },
+    {
+      "id": "macro",
+      "start": 68.104,
+      "end": 76.603,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "切宏观群体视角",
+      "accents": [
+        72.632
+      ]
+    },
+    {
+      "id": "cooldown",
+      "start": 76.603,
+      "end": 80.852,
+      "cut": "MUST",
+      "energy": 2,
+      "role": "降噪/动态过程演示",
+      "accents": [
+        80.852
+      ]
+    },
+    {
+      "id": "emerge",
+      "start": 80.852,
+      "end": 85.101,
+      "cut": "SUGGESTED",
+      "energy": 2,
+      "role": "半秒步进/规律浮现",
+      "accents": [
+        81.386,
+        81.92,
+        82.454,
+        82.988,
+        83.522,
+        84.033,
+        84.567
+      ]
+    },
+    {
+      "id": "pre_drop",
+      "start": 85.101,
+      "end": 93.6,
+      "cut": "MUST",
+      "energy": 1,
+      "role": "抽鼓蓄力(纯吉他深呼吸)",
+      "accents": []
+    },
+    {
+      "id": "drop2_hit",
+      "start": 93.6,
+      "end": 102.121,
+      "cut": "MUST",
+      "energy": 5,
+      "role": "★Drop2瞬间炸结论+金句",
+      "accents": [
+        95.736,
+        97.872
+      ]
+    },
+    {
+      "id": "climax",
+      "start": 102.121,
+      "end": 112.733,
+      "cut": "MUST",
+      "energy": 5,
+      "role": "★全片奇观(滚奏3二次升华)",
+      "accents": [
+        110.62
+      ]
+    },
+    {
+      "id": "axioms",
+      "start": 112.733,
+      "end": 119.118,
+      "cut": "SUGGESTED",
+      "energy": 4,
+      "role": "三条要点踩拍闭环",
+      "accents": [
+        113.801,
+        114.869,
+        115.937
+      ]
+    },
+    {
+      "id": "callback",
+      "start": 119.118,
+      "end": 123.368,
+      "cut": "MUST",
+      "energy": 3,
+      "role": "首尾呼应",
+      "accents": [
+        121.255
+      ]
+    },
+    {
+      "id": "outro",
+      "start": 123.368,
+      "end": 129.5,
+      "cut": "MUST",
+      "energy": 2,
+      "role": "落版收尾",
+      "accents": [
+        124.436
+      ]
+    }
+  ]
+}

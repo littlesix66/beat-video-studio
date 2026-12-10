@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Deterministic Beat Stage</title>
+<style>
+  /* ==========================================================================
+     所有颜色 / 字体 / 安全区偏移都走 CSS 自定义属性，
+     由 engine/runtime.js 的 applyStyle() 根据主题的 THEME_STYLE 覆写。
+     本文件刻意不出现任何 CSS 渐变动画或关键帧规则（全部由 JS 逐帧重算）。
+     ========================================================================== */
+
+  :root {
+    --theme-bg: #05060a;
+    --theme-text: #e8f0ff;
+    --theme-dim: #6c7c96;
+    --theme-accent: #8fb4ff;
+    --theme-font: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+
+    --hud-opacity: 1;
+    --hud-inset: 96px;
+    --hud-bottom-offset: 96px;
+    --hud-index-size: 46px;
+    --hud-index-color: #ffffff;
+    --hud-total-color: #6c7c96;
+    --hud-rule-color: #2b3648;
+    --hud-rule-width: 132px;
+    --hud-rule-top: 138px;
+    --hud-cut-color: #8fb4ff;
+    --hud-dim-color: #6c7c96;
+    --hud-subtitle-size: 30px;
+    --hud-subtitle-color: #cfdcf2;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  ::-webkit-scrollbar { display: none; }
+
+  /* 固定 1920x1080 逻辑舞台，靠 transform 缩放适配视口。
+     刻意不使用任何 CSS 渐变或关键帧 —— 全部由 JS 每帧重算。 */
+  #stage {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    transform-origin: 0 0;
+    background: var(--theme-bg);
+    overflow: hidden;
+  }
+
+  #bg {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    display: block;
+  }
+
+  /* HUD 总容器：opacity / display 由主题样式控制 */
+  #hud-layer {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    opacity: var(--hud-opacity);
+    pointer-events: none;
+  }
+
+  .hud {
+    position: absolute;
+    font-family: var(--theme-font);
+    color: var(--theme-text);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  /* ── 左上：章节编号 ── */
+  #hud-tl {
+    left: var(--hud-inset);
+    top: calc(var(--hud-inset) - 20px);
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  #hud-index {
+    font-size: var(--hud-index-size);
+    font-weight: 700; line-height: 1;
+    color: var(--hud-index-color);
+    font-variant-numeric: tabular-nums;
+  }
+  #hud-index-total {
+    font-size: 22px; font-weight: 400; line-height: 1;
+    color: var(--hud-total-color);
+  }
+  #hud-rule {
+    position: absolute;
+    left: var(--hud-inset);
+    top: var(--hud-rule-top);
+    width: var(--hud-rule-width); height: 2px;
+    background: var(--hud-rule-color);
+    pointer-events: none;
+  }
+
+  /* ── 右上：标签 ── */
+  #hud-tr {
+    right: var(--hud-inset);
+    top: calc(var(--hud-inset) - 16px);
+    text-align: right;
+  }
+  #hud-cut {
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--hud-cut-color);
+  }
+  #hud-energy {
+    font-size: 15px; font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--hud-dim-color);
+    margin-top: 8px;
+  }
+
+  /* ── 底部：极简字幕（单行，≤18 汉字）── */
+  #hud-bottom {
+    left: 0; right: 0;
+    bottom: var(--hud-bottom-offset);
+    text-align: center;
+    font-size: var(--hud-subtitle-size);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    color: var(--hud-subtitle-color);
+    padding: 0 160px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #hud-bottom-line {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--hud-bottom-offset) - 28px);
+    width: 56px; height: 2px;
+    margin-left: -28px;
+    background: var(--hud-rule-color);
+    pointer-events: none;
+  }
+
+  /* 调试用：帧号（可通过 ?debug=0 关闭） */
+  #hud-debug {
+    right: 96px; bottom: 40px;
+    font-size: 13px;
+    font-family: Consolas, monospace;
+    color: #46536b;
+    letter-spacing: 0.06em;
+  }
+
+  /* pre-roll 转场遮罩层 */
+  #veil {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg" width="1920" height="1080"></canvas>
+
+    <div id="hud-layer">
+      <div class="hud" id="hud-tl">
+        <span id="hud-index">01</span>
+        <span id="hud-index-total">/ 18</span>
+      </div>
+      <div id="hud-rule"></div>
+
+      <div class="hud" id="hud-tr">
+        <div id="hud-cut">MUST</div>
+        <div id="hud-energy">ENERGY 3</div>
+      </div>
+
+      <div class="hud" id="hud-bottom">—</div>
+      <div id="hud-bottom-line"></div>
+
+      <div class="hud" id="hud-debug">f 0</div>
+      <div id="veil"></div>
+    </div>
+  </div>
+
+  <script src="./runtime.js"></script>
+</body>
+</html>
